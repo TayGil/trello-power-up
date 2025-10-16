@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trello Power-Up</title>
+</head>
+<body>
+    <script>
+        // Listen for messages from Trello
+        window.addEventListener('message', function(event) {
+            // Ensure the message is from Trello
+            if (event.origin !== 'https://trello.com') return;
+
+            // Handle the message
+            const messageData = event.data;
+            // Example: Log the message data
+            console.log('Received message:', messageData);
+
+            // Respond to Trello if needed
+            // Example: Send a message back
+            event.source.postMessage('Acknowledged', event.origin);
+        });
+    </script>
+</body>
+</html>
